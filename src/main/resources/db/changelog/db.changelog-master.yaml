@@ -1,2 +1,44 @@
 databaseChangeLog:
-  - 
+  - changeSet:
+      id: 001-create-member
+      author: Guillaume S
+      preConditions:
+        - onFail: MARK_RAN
+        - not :
+            - tableExists:
+                  tablename: member
+      changes:
+        -createTable:
+          tableName: member
+          columns :
+          - column:
+            name: id
+            type: BIGINT
+            autoIncrement: true
+            constraints:
+              primaryKey: true
+              nullable: false
+
+          - column:
+              name: first_name
+              type: VARCHAR(100)
+              constraints:
+                nullable: false
+
+          - column:
+              name: last_name
+              type: VARCHAR(100)
+              constraints:
+                nullable: false
+
+          - column:
+            name: email
+            type: VARCHAR(100)
+            constraints:
+              nullable: false
+
+          - column:
+              name: creation_date
+              type: DATETIME
+              constraints:
+                nullable: false
