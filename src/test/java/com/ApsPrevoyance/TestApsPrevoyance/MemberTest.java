@@ -52,14 +52,14 @@ public class MemberTest {
         Member newMember = new Member("Bob","BobNom");
         Member updatedMember = new Member("Bob2","BobNom2");
         when(memberRepository.findById(1L)).thenReturn(Optional.of(newMember));
-
+        when(memberRepository.save(any(Member.class))).thenAnswer(i -> i.getArgument(0));
         Member memberResponse= memberService.updateMember(updatedMember,1L);
 
         assertEquals("Bob2",memberResponse.getFirstName());
         assertEquals("BobNom2",memberResponse.getLastName());
 
         verify(memberRepository).findById(1L);
-        verify(memberRepository, never()).save(any(Member.class));
+        verify(memberRepository).save(any(Member.class));
 
     }
 
