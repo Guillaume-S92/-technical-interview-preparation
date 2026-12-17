@@ -19,7 +19,7 @@ public class Member {
     @Column(length = 100, nullable = false)
     @NotEmpty
     private String lastName;
-    @Column(length = 100, nullable = false)
+    @Column(length = 100, nullable = false, unique = true)
     @NotEmpty
     private String email;
     @Column(nullable = false)

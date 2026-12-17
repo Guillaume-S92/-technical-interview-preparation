@@ -42,3 +42,12 @@ databaseChangeLog:
                 type: DATETIME
                 constraints:
                   nullable: false
+
+  - changeSet:
+      id: 002-add-unique-member-email
+      author: Guillaume
+      changes:
+        - addUniqueConstraint:
+            tableName: member
+            columnNames: email
+            constraintName: uk_member_email

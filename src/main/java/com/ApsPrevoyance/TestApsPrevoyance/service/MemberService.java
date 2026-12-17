@@ -2,8 +2,11 @@ package com.ApsPrevoyance.TestApsPrevoyance.service;
 
 import com.ApsPrevoyance.TestApsPrevoyance.entity.Member;
 import com.ApsPrevoyance.TestApsPrevoyance.repository.MemberRepository;
+import jakarta.persistence.EntityExistsException;
 import jakarta.persistence.EntityNotFoundException;
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
+import org.springframework.web.server.ResponseStatusException;
 
 import java.time.LocalDateTime;
 import java.util.List;
@@ -29,18 +32,29 @@ public class MemberService {
         Member newMember= new Member();
         newMember.setFirstName(member.getFirstName());
         newMember.setLastName(member.getLastName());
-        newMember.setEmail(member.getEmail());
         newMember.setCreationDate(LocalDateTime.now());
+        newMember.setEmail(member.getEmail());
+
+        if (memberRepository.existsByEmail(member.getEmail())) {
+            throw new ResponseStatusException(
+                    HttpStatus.CONFLICT,
+                    "Member with email already exists"
+            );
+        };
 
         return memberRepository.save(newMember);
     }
 
     public Member updateMember(Member updatedMember, Long id) {
         Member updated = this.findById(id);
+
+        if(memberRepository.existsByEmailAndIdNot(updatedMember.getEmail(),id)) {
+            throw new ResponseStatusException(HttpStatus.CONFLICT,"Member with email already exists");
+        }
         updated.setFirstName(updatedMember.getFirstName());
         updated.setLastName(updatedMember.getLastName());
         updated.setEmail(updatedMember.getEmail());
-        updated.setCreationDate(LocalDateTime.now());
+
         return memberRepository.save(updated);
     }
 
